@@ -21,8 +21,6 @@ output.json
 *.log
 *.hprof
 .cxx/
-*.jks
-*.keystore
 !debug.keystore
 app/release/
 app/build/

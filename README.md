@@ -1,50 +1,35 @@
 # тапок
 
-Простая заглушка будущего социального приложения в стиле Pinterest.
+Заглушка будущей социальной сети в стиле Pinterest.
 
-## Что есть
+## v1.1 — что изменилось
 
-- Лента контента в виде красивой staggered-сетки (как Pinterest)
-- 50 тестовых карточек с фото (загружаются через Coil, поддерживает WebP)
-- Прозрачный заголовок с названием **тапок** по центру
-- Кнопка поиска справа
-- Лёгкий вертикальный fade-градиент сверху (как в галерее)
-- Edge-to-edge, адаптивная сетка
+- **iOS-style elastic overscroll** (взято из Letify) — убрана стандартная Android-растяжка/glow
+- Фото **разных размеров** (высоты 160–420 dp) → настоящая masonry-сетка
+- Coil: `size()` + placeholder-цвет + crossfade 300 мс → меньше лагов при скролле
+- **Релизный keystore** (`app/tapok-release.jks`) — CI собирает подписанный APK
+- Концепты дизайна сетки: `_design/grid-concepts.html` (4 варианта)
 
-## Технологии
+## Стек
 
-- Kotlin
-- Jetpack Compose + Material 3
-- Coil (для картинок)
-- LazyVerticalStaggeredGrid
-
-## Как собрать локально
-
-1. Открой проект в Android Studio (Ladybug / Meerkat или новее)
-2. Android Studio сам подтянет Gradle Wrapper при необходимости
-3. Run → Run 'app'
-
-Или из терминала (если есть wrapper):
-
-```bash
-./gradlew assembleDebug
-```
+- Kotlin + Jetpack Compose + Material 3
+- Coil (WebP-friendly)
+- LazyVerticalStaggeredGrid (Adaptive)
+- ElasticOverscroll (custom NestedScroll)
 
 ## GitHub Actions
 
-При пуше в `main`/`master` (или вручную) автоматически собирается **Release APK**.
+Пуш в `main`/`master` → signed Release APK + GitHub Release.
 
-Готовый APK появляется во вкладке **Actions → Artifacts** как `tapok-release-apk`.
+Артефакт: `tapok-release-apk`
 
-Release подписан debug-ключом (чтобы сборка проходила без секретов). Для настоящего продакшена добавь свой keystore в Secrets.
+## Локально
 
-## Структура
+Открой в Android Studio → Run.
+Или:
 
-```
-app/
-  src/main/java/com/tapok/app/
-    MainActivity.kt          ← весь UI ленты
-    ui/theme/                ← тема
+```bash
+./gradlew :app:assembleRelease
 ```
 
-В будущем: профили, лайки, загрузка фото, авторизация и т.д.
+APK: `app/build/outputs/apk/release/app-release.apk`

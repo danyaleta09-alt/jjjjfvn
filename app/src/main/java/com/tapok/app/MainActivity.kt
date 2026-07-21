@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.tapok.app.ui.components.ElasticOverscroll
 import com.tapok.app.ui.theme.TapokTheme
 import kotlin.random.Random
 
@@ -65,24 +66,38 @@ class MainActivity : ComponentActivity() {
 data class PinItem(
     val id: Int,
     val imageUrl: String,
-    val heightDp: Int
+    /** Target height in dp — drives the staggered masonry look */
+    val heightDp: Int,
+    /** Soft placeholder colour while image loads (reduces perceived lag) */
+    val placeholderColor: Long
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FeedScreen() {
-    // 50 test items with varying heights for Pinterest-style masonry
-    // Using picsum.photos – Coil will prefer WebP when available via Accept header
+    // 50 pins with deliberately varied aspect ratios for a natural Pinterest feel.
+    // Heights are fixed at creation time so the grid never jumps after load.
+    // Placeholder colours are muted pastels that match the eventual photo vibe.
     val pins = remember {
+        val palette = longArrayOf(
+            0xFFE8D5C4, 0xFFD4E5E8, 0xFFE5D4E8, 0xFFD4E8D5,
+            0xFFE8E0D4, 0xFFD4D8E8, 0xFFE8D4D8, 0xFFD8E8E0
+        )
         List(50) { index ->
             val id = index + 1
-            // Random heights between 180 and 320 for natural staggered look
-            val height = Random(id).nextInt(180, 321)
+            // Wider height range → more dramatic staggered columns
+            val height = when (id % 7) {
+                0 -> Random(id).nextInt(280, 380)   // tall
+                1, 2 -> Random(id).nextInt(160, 210) // short
+                3 -> Random(id).nextInt(320, 420)   // very tall
+                else -> Random(id).nextInt(200, 280) // medium
+            }
             PinItem(
                 id = id,
-                // seed ensures same image every time; size matches height for better aspect
-                imageUrl = "https://picsum.photos/seed/tapok$id/400/$height",
-                heightDp = height
+                // picsum + seed = stable image; Coil requests WebP when possible
+                imageUrl = "https://picsum.photos/seed/tapok$id/480/$height",
+                heightDp = height,
+                placeholderColor = palette[id % palette.size]
             )
         }
     }
@@ -117,41 +132,50 @@ fun FeedScreen() {
             )
         }
     ) { innerPadding ->
-        Box(modifier = Modifier.fillMaxSize()) {
-            LazyVerticalStaggeredGrid(
-                columns = StaggeredGridCells.Adaptive(minSize = 160.dp),
-                contentPadding = PaddingValues(
-                    start = 8.dp,
-                    end = 8.dp,
-                    top = innerPadding.calculateTopPadding() + 4.dp,
-                    bottom = 16.dp
-                ),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalItemSpacing = 8.dp,
-                modifier = Modifier.fillMaxSize()
-            ) {
-                items(pins, key = { it.id }) { pin ->
-                    PinCard(pin = pin)
+        // ElasticOverscroll replaces the default Android stretch/glow
+        // with a smooth iOS-style rubber-band translation (from Letify).
+        ElasticOverscroll(
+            modifier = Modifier.fillMaxSize(),
+            maxVertical = 72.dp
+        ) {
+            Box(modifier = Modifier.fillMaxSize()) {
+                LazyVerticalStaggeredGrid(
+                    columns = StaggeredGridCells.Adaptive(minSize = 158.dp),
+                    contentPadding = PaddingValues(
+                        start = 10.dp,
+                        end = 10.dp,
+                        top = innerPadding.calculateTopPadding() + 6.dp,
+                        bottom = 24.dp
+                    ),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalItemSpacing = 10.dp,
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    items(
+                        items = pins,
+                        key = { it.id }
+                    ) { pin ->
+                        PinCard(pin = pin)
+                    }
                 }
-            }
 
-            // Лёгкий fade сверху (как в галерее) — под прозрачным заголовком,
-            // чтобы название и иконка поиска хорошо читались поверх фото
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(160.dp)
-                    .align(Alignment.TopCenter)
-                    .background(
-                        brush = Brush.verticalGradient(
-                            colors = listOf(
-                                Color.Black.copy(alpha = 0.55f),
-                                Color.Black.copy(alpha = 0.22f),
-                                Color.Transparent
+                // Soft gallery-style top fade under the transparent header
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(150.dp)
+                        .align(Alignment.TopCenter)
+                        .background(
+                            brush = Brush.verticalGradient(
+                                colors = listOf(
+                                    Color.Black.copy(alpha = 0.50f),
+                                    Color.Black.copy(alpha = 0.18f),
+                                    Color.Transparent
+                                )
                             )
                         )
-                    )
-            )
+                )
+            }
         }
     }
 }
@@ -160,22 +184,26 @@ fun FeedScreen() {
 fun PinCard(pin: PinItem) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+        shape = RoundedCornerShape(14.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         )
     ) {
+        val context = LocalContext.current
         AsyncImage(
-            model = ImageRequest.Builder(LocalContext.current)
+            model = ImageRequest.Builder(context)
                 .data(pin.imageUrl)
-                .crossfade(true)
+                .crossfade(300)
+                // Decode at roughly the display size → less memory, less lag
+                .size(480, pin.heightDp * 2)
                 .build(),
             contentDescription = "Pin ${pin.id}",
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(pin.heightDp.dp)
+                .background(Color(pin.placeholderColor))
         )
     }
 }

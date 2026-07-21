@@ -12,12 +12,23 @@ android {
         applicationId = "com.tapok.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
+        }
+    }
+
+    signingConfigs {
+        create("release") {
+            // Dev keystore committed so GitHub Actions builds a properly signed
+            // installable Release APK without any secrets. NOT for Play Store.
+            storeFile = file("tapok-release.jks")
+            storePassword = "tapok123"
+            keyAlias = "tapok"
+            keyPassword = "tapok123"
         }
     }
 
@@ -28,8 +39,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Use debug signing for release so GitHub Actions can build without secrets
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 

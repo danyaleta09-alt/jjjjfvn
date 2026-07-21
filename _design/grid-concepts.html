@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>тапок · концепты сетки</title>
+<style>
+  :root {
+    --bg: #0f0f12;
+    --card: #1a1a1f;
+    --text: #f4f4f5;
+    --muted: #8a8a92;
+    --accent: #ff6b6b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 32px 20px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 40px; font-size: 15px; }
+  h2 {
+    font-size: 18px; font-weight: 600; margin: 48px 0 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2 .tag {
+    font-size: 11px; font-weight: 600; padding: 3px 8px;
+    border-radius: 99px; background: #2a2a30; color: var(--muted);
+  }
+  h2 .tag.rec { background: #1e3a2f; color: #7cd992; }
+  p.desc { color: var(--muted); font-size: 14px; margin-bottom: 20px; max-width: 640px; }
+  .phone {
+    width: 280px; height: 560px; border-radius: 36px;
+    background: #121216; border: 3px solid #2a2a30;
+    overflow: hidden; position: relative; flex-shrink: 0;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .status {
+    height: 28px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px; font-size: 11px; font-weight: 600; color: #fff;
+    position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+  }
+  .header {
+    position: absolute; top: 28px; left: 0; right: 0; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10; color: #fff; font-weight: 700; font-size: 18px;
+  }
+  .header .search {
+    position: absolute; right: 14px; width: 28px; height: 28px;
+    border-radius: 50%; background: rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fade {
+    position: absolute; top: 0; left: 0; right: 0; height: 110px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.2), transparent);
+    z-index: 5; pointer-events: none;
+  }
+  .grid {
+    position: absolute; top: 76px; left: 0; right: 0; bottom: 0;
+    overflow: hidden; padding: 0 8px;
+  }
+  .cols { display: flex; gap: 8px; height: 100%; }
+  .col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .pin {
+    border-radius: 12px; background: #2a2a32;
+    overflow: hidden; position: relative;
+  }
+  .pin img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .pin .ph {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #3a3a42, #2a2a32);
+  }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 12px; }
+  .note {
+    background: #1a1a20; border-radius: 12px; padding: 14px 16px;
+    font-size: 13px; color: var(--muted); max-width: 320px;
+  }
+  .note strong { color: var(--text); }
+  .legend { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+  .legend span {
+    font-size: 12px; color: var(--muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .swatch {
+    width: 14px; height: 14px; border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <h1>тапок · концепты сетки</h1>
+  <p class="sub">Четыре направления для ленты. Все варианты — masonry (разные высоты), изображения сами адаптируются. Выбери направление или скажи, что взять из каждого.</p>
+
+  <!-- ═══ A ═══ -->
+  <h2>A · Классический Pinterest <span class="tag rec">рекомендую</span></h2>
+  <p class="desc">2–3 колонки Adaptive(158dp), зазоры 10dp, скругление 14dp, лёгкая тень. Высоты 160–420dp. Мягкий fade сверху. Самый узнаваемый и «дорогой» вид.</p>
+  <div class="row">
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="fade"></div>
+      <div class="header">тапок <div class="search">⌕</div></div>
+      <div class="grid">
+        <div class="cols">
+          <div class="col">
+            <div class="pin" style="height:210px"><div class="ph" style="background:#e8d5c4"></div></div>
+            <div class="pin" style="height:140px"><div class="ph" style="background:#d4e5e8"></div></div>
+            <div class="pin" style="height:260px"><div class="ph" style="background:#e5d4e8"></div></div>
+            <div class="pin" style="height:180px"><div class="ph" style="background:#d4e8d5"></div></div>
+          </div>
+          <div class="col">
+            <div class="pin" style="height:160px"><div class="ph" style="background:#e8e0d4"></div></div>
+            <div class="pin" style="height:290px"><div class="ph" style="background:#d4d8e8"></div></div>
+            <div class="pin" style="height:150px"><div class="ph" style="background:#e8d4d8"></div></div>
+            <div class="pin" style="height:200px"><div class="ph" style="background:#d8e8e0"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <strong>Плюсы:</strong> знакомый, воздух, хорошо читается на любом экране.<br><br>
+      <strong>Минусы:</strong> на очень широких планшетах может быть «пустовато» (Adaptive сам добавит колонки).
+    </div>
+  </div>
+
+  <!-- ═══ B ═══ -->
+  <h2>B · Плотная лента (Instagram / VSCO)</h2>
+  <p class="desc">Зазоры 4–6dp, скругление 8dp, больше коротких карточек. Ощущение «плотной стены». Хорошо для фото-контента без текста.</p>
+  <div class="row">
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="fade"></div>
+      <div class="header">тапок <div class="search">⌕</div></div>
+      <div class="grid" style="padding:0 4px">
+        <div class="cols" style="gap:4px">
+          <div class="col" style="gap:4px">
+            <div class="pin" style="height:160px;border-radius:8px"><div class="ph" style="background:#c8b8a8"></div></div>
+            <div class="pin" style="height:220px;border-radius:8px"><div class="ph" style="background:#a8c8c8"></div></div>
+            <div class="pin" style="height:140px;border-radius:8px"><div class="ph" style="background:#c8a8c8"></div></div>
+            <div class="pin" style="height:190px;border-radius:8px"><div class="ph" style="background:#a8c8a8"></div></div>
+          </div>
+          <div class="col" style="gap:4px">
+            <div class="pin" style="height:200px;border-radius:8px"><div class="ph" style="background:#c8c0a8"></div></div>
+            <div class="pin" style="height:130px;border-radius:8px"><div class="ph" style="background:#a8a8c8"></div></div>
+            <div class="pin" style="height:250px;border-radius:8px"><div class="ph" style="background:#c8a8a8"></div></div>
+            <div class="pin" style="height:160px;border-radius:8px"><div class="ph" style="background:#a8c8b8"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <strong>Плюсы:</strong> максимум контента на экран, «журнальный» плотный ритм.<br><br>
+      <strong>Минусы:</strong> меньше воздуха, сложнее нажимать мелкие карточки.
+    </div>
+  </div>
+
+  <!-- ═══ C ═══ -->
+  <h2>C · Editorial / Magazine</h2>
+  <p class="desc">Первая карточка иногда full-width (span), остальные 2-колоночные. Крупные герои + мелкие. Ощущение журнала.</p>
+  <div class="row">
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="fade"></div>
+      <div class="header">тапок <div class="search">⌕</div></div>
+      <div class="grid">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="pin" style="height:180px;width:100%"><div class="ph" style="background:#d4a574"></div></div>
+          <div class="cols">
+            <div class="col">
+              <div class="pin" style="height:160px"><div class="ph" style="background:#7a9e9e"></div></div>
+              <div class="pin" style="height:220px"><div class="ph" style="background:#9e7a9e"></div></div>
+            </div>
+            <div class="col">
+              <div class="pin" style="height:240px"><div class="ph" style="background:#7a9e7a"></div></div>
+              <div class="pin" style="height:140px"><div class="ph" style="background:#9e9e7a"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <strong>Плюсы:</strong> иерархия, «редакционный» вид, можно выделять важные пины.<br><br>
+      <strong>Минусы:</strong> сложнее реализовать (нужен span в staggered grid), больше логики.
+    </div>
+  </div>
+
+  <!-- ═══ D ═══ -->
+  <h2>D · Soft cards + подпись</h2>
+  <p class="desc">Карточки с лёгкой подложкой и короткой подписью снизу (автор / тег). Больше «социальности», меньше чистого фото-фида.</p>
+  <div class="row">
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="fade"></div>
+      <div class="header">тапок <div class="search">⌕</div></div>
+      <div class="grid">
+        <div class="cols">
+          <div class="col">
+            <div class="pin" style="height:240px;background:#222">
+              <div class="ph" style="height:190px;background:#c9a88a"></div>
+              <div style="padding:6px 8px;font-size:11px;color:#ccc">@marina · утро</div>
+            </div>
+            <div class="pin" style="height:180px;background:#222">
+              <div class="ph" style="height:130px;background:#8ab0b8"></div>
+              <div style="padding:6px 8px;font-size:11px;color:#ccc">@alex · город</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="pin" style="height:160px;background:#222">
+              <div class="ph" style="height:110px;background:#b88ab0"></div>
+              <div style="padding:6px 8px;font-size:11px;color:#ccc">@kira · еда</div>
+            </div>
+            <div class="pin" style="height:260px;background:#222">
+              <div class="ph" style="height:210px;background:#8ab88a"></div>
+              <div style="padding:6px 8px;font-size:11px;color:#ccc">@den · закат</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <strong>Плюсы:</strong> сразу чувствуется «социальная сеть», можно показывать автора/лайки.<br><br>
+      <strong>Минусы:</strong> меньше места под само фото, подписи занимают вертикаль.
+    </div>
+  </div>
+
+  <h2 style="margin-top:60px">Что сейчас в коде (v1.1)</h2>
+  <p class="desc">Реализован <strong>вариант A</strong> + iOS-style elastic overscroll (без Android-растяжки) + плейсхолдеры цвета + Coil size-decode + 50 пинов с сильно разными высотами. Релизный ключ подписан.</p>
+
+  <div class="legend">
+    <span><span class="swatch" style="background:#e8d5c4"></span> placeholder</span>
+    <span><span class="swatch" style="background:#1a1a1f"></span> card bg</span>
+    <span><span class="swatch" style="background:#0f0f12"></span> screen bg</span>
+  </div>
+</body>
+</html>

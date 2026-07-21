@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>тапок · прототипы сеток</title>
+<style>
+  :root {
+    --bg: #0c0c0f;
+    --surface: #16161a;
+    --card: #1e1e24;
+    --text: #f4f4f5;
+    --muted: #8b8b96;
+    --line: #2a2a32;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 28px 16px 100px;
+    line-height: 1.45;
+  }
+  header {
+    max-width: 1200px;
+    margin: 0 auto 36px;
+  }
+  header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+    max-width: 560px;
+  }
+  .nav {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 99px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: .15s;
+  }
+  .nav a:hover, .nav a.active {
+    color: #fff;
+    background: #2a2a32;
+    border-color: #3a3a44;
+  }
+  .section {
+    max-width: 1200px;
+    margin: 0 auto 64px;
+    scroll-margin-top: 24px;
+  }
+  .section-head {
+    margin-bottom: 20px;
+  }
+  .section-head h2 {
+    font-size: 18px;
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #1e3a2f;
+    color: #7cd992;
+  }
+  .badge.alt { background: #2a2a32; color: var(--muted); }
+  .section-head p {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-top: 6px;
+    max-width: 520px;
+  }
+
+  /* ── Phone mockup ── */
+  .phones {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .phone {
+    width: 300px;
+    height: 620px;
+    border-radius: 40px;
+    background: #111114;
+    border: 3px solid #2c2c34;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.04),
+      0 24px 60px rgba(0,0,0,0.55);
+    flex-shrink: 0;
+  }
+  .notch {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 110px; height: 22px;
+    background: #111114;
+    border-radius: 0 0 16px 16px;
+    z-index: 20;
+  }
+  .status {
+    position: absolute;
+    top: 6px; left: 0; right: 0;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    z-index: 15;
+  }
+  .app-header {
+    position: absolute;
+    top: 28px; left: 0; right: 0;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 12;
+    color: #fff;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+  }
+  .app-header .search {
+    position: absolute;
+    right: 14px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+  }
+  .top-fade {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.58) 0%,
+      rgba(0,0,0,0.28) 45%,
+      transparent 100%
+    );
+    z-index: 8;
+    pointer-events: none;
+  }
+  .feed {
+    position: absolute;
+    top: 76px; left: 0; right: 0; bottom: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 4px 8px 28px;
+    scrollbar-width: none;
+  }
+  .feed::-webkit-scrollbar { display: none; }
+
+  /* ── Pin card ── */
+  .pin {
+    background: var(--card);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    break-inside: avoid;
+  }
+  .pin-img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    background: #2a2a32;
+  }
+  .pin-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px 9px;
+  }
+  .avatar {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .author {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 550;
+    color: #e4e4e7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dots {
+    width: 24px; height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 16px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+
+  /* masonry helpers */
+  .cols-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .cols-2 > .col { display: flex; flex-direction: column; gap: 10px; }
+
+  /* Variant B denser */
+  .dense .pin { border-radius: 9px; margin-bottom: 0; }
+  .dense .cols-2 { gap: 5px; }
+  .dense .cols-2 > .col { gap: 5px; }
+  .dense .pin-meta { padding: 6px 8px 7px; }
+  .dense .avatar { width: 18px; height: 18px; font-size: 8px; }
+  .dense .author { font-size: 11px; }
+
+  /* Variant C editorial */
+  .hero {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .hero .pin-img { height: 170px; }
+
+  /* Variant D softer */
+  .soft .pin {
+    background: #1a1a20;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.03);
+  }
+  .soft .pin-meta { padding: 9px 11px 10px; }
+
+  .note {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 300px;
+  }
+  .note strong { color: var(--text); }
+  .note ul { margin: 8px 0 0 16px; }
+  .note li { margin-bottom: 3px; }
+
+  @media (max-width: 680px) {
+    .phones { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>тапок · прототипы сеток</h1>
+  <p>Четыре варианта ленты. Под каждым фото — аватар автора, имя и ⋮. Все изображения разных высот, сетка сама адаптируется.</p>
+  <nav class="nav">
+    <a href="#a" class="active">A · Pinterest</a>
+    <a href="#b">B · Плотная</a>
+    <a href="#c">C · Editorial</a>
+    <a href="#d">D · Soft + meta</a>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════ A ══════════════════════════════════════ -->
+<section class="section" id="a">
+  <div class="section-head">
+    <h2>A · Классический Pinterest <span class="badge">рекомендую</span></h2>
+    <p>2 колонки · зазор 10 dp · скругление 14 · воздух. Самый спокойный и «дорогой» вид.</p>
+  </div>
+  <div class="phones">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="status"><span>9:41</span><span>■■■</span></div>
+      <div class="top-fade"></div>
+      <div class="app-header">тапок <div class="search">⌕</div></div>
+      <div class="feed">
+        <div class="cols-2">
+          <div class="col">
+            <div class="pin">
+              <div class="pin-img" style="height:210px;background:linear-gradient(145deg,#c9a88a,#8b6b4f)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#e07a5f">М</div>
+                <div class="author">marina</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:140px;background:linear-gradient(145deg,#7eb8b2,#4a8a84)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#3d8b8f">А</div>
+                <div class="author">alex.walk</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:260px;background:linear-gradient(145deg,#b08ad4,#6b4a9e)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#6a3fa0">К</div>
+                <div class="author">kira_n</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:175px;background:linear-gradient(145deg,#8bc48a,#4a8a4f)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#3c8f5a">Д</div>
+                <div class="author">den.is</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="pin">
+              <div class="pin-img" style="height:160px;background:linear-gradient(145deg,#d4b88a,#9e7a4a)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#c56f1c">С</div>
+                <div class="author">sonyа</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:290px;background:linear-gradient(145deg,#8a9ed4,#4a5a9e)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#575fc8">Н</div>
+                <div class="author">nikita.f</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:150px;background:linear-gradient(145deg,#d48a9e,#9e4a6a)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#ce4f7d">Л</div>
+                <div class="author">lera</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:200px;background:linear-gradient(145deg,#8ad4c4,#4a9e8a)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#1e875c">И</div>
+                <div class="author">ivan_p</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <strong>A — что здесь</strong>
+      <ul>
+        <li>Adaptive 2–3 колонки</li>
+        <li>Зазор 10 dp, radius 14</li>
+        <li>Аватар 22 px + имя + ⋮</li>
+        <li>Высоты 140–290 (реальные будут 160–420)</li>
+      </ul>
+      Спокойно, читается, хорошо масштабируется.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ B ══════════════════════════════════════ -->
+<section class="section" id="b">
+  <div class="section-head">
+    <h2>B · Плотная лента <span class="badge alt">Instagram / VSCO</span></h2>
+    <p>Зазоры 5 dp · radius 9 · больше карточек на экран. Плотный «фото-стенной» ритм.</p>
+  </div>
+  <div class="phones">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="status"><span>9:41</span><span>■■■</span></div>
+      <div class="top-fade"></div>
+      <div class="app-header">тапок <div class="search">⌕</div></div>
+      <div class="feed dense" style="padding:4px 5px 28px">
+        <div class="cols-2">
+          <div class="col">
+            <div class="pin">
+              <div class="pin-img" style="height:155px;background:linear-gradient(145deg,#c9a88a,#8b6b4f)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#e07a5f">М</div>
+                <div class="author">marina</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:220px;background:linear-gradient(145deg,#7eb8b2,#4a8a84)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#3d8b8f">А</div>
+                <div class="author">alex.walk</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:135px;background:linear-gradient(145deg,#b08ad4,#6b4a9e)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#6a3fa0">К</div>
+                <div class="author">kira_n</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:185px;background:linear-gradient(145deg,#8bc48a,#4a8a4f)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#3c8f5a">Д</div>
+                <div class="author">den.is</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="pin">
+              <div class="pin-img" style="height:195px;background:linear-gradient(145deg,#d4b88a,#9e7a4a)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#c56f1c">С</div>
+                <div class="author">sonyа</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:125px;background:linear-gradient(145deg,#8a9ed4,#4a5a9e)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#575fc8">Н</div>
+                <div class="author">nikita.f</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:245px;background:linear-gradient(145deg,#d48a9e,#9e4a6a)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#ce4f7d">Л</div>
+                <div class="author">lera</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:155px;background:linear-gradient(145deg,#8ad4c4,#4a9e8a)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#1e875c">И</div>
+                <div class="author">ivan_p</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <strong>B — что здесь</strong>
+      <ul>
+        <li>Зазор 5 dp, radius 9</li>
+        <li>Мета компактнее (аватар 18 px)</li>
+        <li>Больше контента на экран</li>
+      </ul>
+      Хорошо для «чистого» фото-фида, но тапать чуть сложнее.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ C ══════════════════════════════════════ -->
+<section class="section" id="c">
+  <div class="section-head">
+    <h2>C · Editorial / Magazine <span class="badge alt">герои + колонки</span></h2>
+    <p>Иногда full-width герой, остальные — 2 колонки. Иерархия, «журнальный» ритм.</p>
+  </div>
+  <div class="phones">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="status"><span>9:41</span><span>■■■</span></div>
+      <div class="top-fade"></div>
+      <div class="app-header">тапок <div class="search">⌕</div></div>
+      <div class="feed">
+        <!-- hero -->
+        <div class="pin hero">
+          <div class="pin-img" style="height:175px;background:linear-gradient(145deg,#d4a574,#9e6a3a)"></div>
+          <div class="pin-meta">
+            <div class="avatar" style="background:#c56f1c">С</div>
+            <div class="author">sonyа · featured</div>
+            <div class="dots">⋮</div>
+          </div>
+        </div>
+        <div class="cols-2">
+          <div class="col">
+            <div class="pin">
+              <div class="pin-img" style="height:155px;background:linear-gradient(145deg,#7eb8b2,#4a8a84)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#3d8b8f">А</div>
+                <div class="author">alex.walk</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:230px;background:linear-gradient(145deg,#b08ad4,#6b4a9e)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#6a3fa0">К</div>
+                <div class="author">kira_n</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="pin">
+              <div class="pin-img" style="height:240px;background:linear-gradient(145deg,#8bc48a,#4a8a4f)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#3c8f5a">Д</div>
+                <div class="author">den.is</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:145px;background:linear-gradient(145deg,#d48a9e,#9e4a6a)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#ce4f7d">Л</div>
+                <div class="author">lera</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- second hero-ish -->
+        <div class="pin hero" style="margin-top:10px">
+          <div class="pin-img" style="height:150px;background:linear-gradient(145deg,#8a9ed4,#4a5a9e)"></div>
+          <div class="pin-meta">
+            <div class="avatar" style="background:#575fc8">Н</div>
+            <div class="author">nikita.f</div>
+            <div class="dots">⋮</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <strong>C — что здесь</strong>
+      <ul>
+        <li>Full-width герои (span)</li>
+        <li>Обычные 2-колоночные блоки</li>
+        <li>Можно выделять важные пины</li>
+      </ul>
+      Сложнее в коде (нужен span в StaggeredGrid), но выглядит «редакционно».
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ D ══════════════════════════════════════ -->
+<section class="section" id="d">
+  <div class="section-head">
+    <h2>D · Soft cards + meta <span class="badge alt">социальный</span></h2>
+    <p>Чуть более мягкие карточки, мета под фото сразу даёт ощущение «постов», а не просто картинок.</p>
+  </div>
+  <div class="phones">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="status"><span>9:41</span><span>■■■</span></div>
+      <div class="top-fade"></div>
+      <div class="app-header">тапок <div class="search">⌕</div></div>
+      <div class="feed soft">
+        <div class="cols-2">
+          <div class="col">
+            <div class="pin">
+              <div class="pin-img" style="height:200px;background:linear-gradient(145deg,#c9a88a,#8b6b4f)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#e07a5f">М</div>
+                <div class="author">marina</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:145px;background:linear-gradient(145deg,#7eb8b2,#4a8a84)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#3d8b8f">А</div>
+                <div class="author">alex.walk</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:255px;background:linear-gradient(145deg,#b08ad4,#6b4a9e)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#6a3fa0">К</div>
+                <div class="author">kira_n</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="pin">
+              <div class="pin-img" style="height:165px;background:linear-gradient(145deg,#d4b88a,#9e7a4a)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#c56f1c">С</div>
+                <div class="author">sonyа</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:275px;background:linear-gradient(145deg,#8a9ed4,#4a5a9e)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#575fc8">Н</div>
+                <div class="author">nikita.f</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+            <div class="pin">
+              <div class="pin-img" style="height:155px;background:linear-gradient(145deg,#d48a9e,#9e4a6a)"></div>
+              <div class="pin-meta">
+                <div class="avatar" style="background:#ce4f7d">Л</div>
+                <div class="author">lera</div>
+                <div class="dots">⋮</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <strong>D — что здесь</strong>
+      <ul>
+        <li>Мягкий фон карточки</li>
+        <li>Мета чуть просторнее</li>
+        <li>Сразу «посты», не просто фото</li>
+      </ul>
+      Ближе всего к будущей соцсети. Можно позже добавить лайк/коммент.
+    </div>
+  </div>
+</section>
+
+<script>
+  // highlight nav on scroll
+  const links = document.querySelectorAll('.nav a');
+  const sections = [...document.querySelectorAll('.section')];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -40% 0px' });
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>

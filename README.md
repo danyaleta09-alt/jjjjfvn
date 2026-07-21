@@ -1,35 +1,25 @@
 # тапок
 
-Заглушка будущей социальной сети в стиле Pinterest.
+Заглушка социальной сети · Pinterest-style лента.
 
-## v1.1 — что изменилось
+## Сетки
 
-- **iOS-style elastic overscroll** (взято из Letify) — убрана стандартная Android-растяжка/glow
-- Фото **разных размеров** (высоты 160–420 dp) → настоящая masonry-сетка
-- Coil: `size()` + placeholder-цвет + crossfade 300 мс → меньше лагов при скролле
-- **Релизный keystore** (`app/tapok-release.jks`) — CI собирает подписанный APK
-- Концепты дизайна сетки: `_design/grid-concepts.html` (4 варианта)
+Тап по названию **тапок** в шапке → меню раскладок:
+
+- **Masonry** — разные высоты (водопад)
+- **Balanced** — 2 колонки, одинаковая высота
+- **Single** — одна колонка, крупные карточки
+- **Magazine** — герой на всю ширину + пары
+- **3 columns** — три узкие колонки
+
+Под каждым фото: аватар + имя + ⋮
 
 ## Стек
 
-- Kotlin + Jetpack Compose + Material 3
-- Coil (WebP-friendly)
-- LazyVerticalStaggeredGrid (Adaptive)
-- ElasticOverscroll (custom NestedScroll)
+Kotlin · Compose · Material 3 · Coil · ElasticOverscroll (iOS-style)
 
-## GitHub Actions
+## Сборка
 
-Пуш в `main`/`master` → signed Release APK + GitHub Release.
+GitHub Actions → signed Release APK.
 
-Артефакт: `tapok-release-apk`
-
-## Локально
-
-Открой в Android Studio → Run.
-Или:
-
-```bash
-./gradlew :app:assembleRelease
-```
-
-APK: `app/build/outputs/apk/release/app-release.apk`
+Локально: открой в Android Studio или `./gradlew :app:assembleRelease`

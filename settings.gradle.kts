@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Tapok"
+rootProject.name = "Wellness"
 include(":app")
